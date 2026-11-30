@@ -1,5 +1,6 @@
 # Code Your Import statments below to import your Contacts class as well as your search and sorting functions (you will build these yourself!!!!):
-
+from phone_information import Contact
+from algorithms import merge_sort,binary_search
 # ---------------------------------------- DO NOT MODIFY THE CODE BELOW THIS LINE ! IF YOU MODIFY THE BELOW CODE YOU WILL GET A 0 ! ---------------------------------------- #
 # THIS CODE IS NECESSARY TO RUN YOUR FILES! 
 #these imports let us create fake data below
@@ -31,3 +32,51 @@ random.shuffle(contact_list)
 # ---------------------------------------- DO NOT MODIFY THE CODE ABOVE THIS LINE ! IF YOU MODIFY THE ABOVE CODE YOU WILL GET A 0 ! ---------------------------------------- #
 
 # Code the remainder of your program below. See assignment for requirements.
+
+def show_menu():
+    print("\nSelect an option:\n"
+        "1. Show contacts\n"
+        "2. Add a new contact\n"        
+        "3. Search for a contact\n"
+        "4. Quit\n"                    
+          )
+merge_sort(contact_list) #we sort the list first in case the user search for a contact as a first option
+while True:
+    show_menu()
+    selection = input("Select an option from the menu:")
+    
+    if selection == "1":
+        print("List of Contacts:")
+        print("\n---------------------------------\n")         
+        if len(contact_list) > 0: #verifying if the list is not empty
+            for c in contact_list:
+                print(c)
+        else:
+            print("The list of contacts is empty")        
+        
+    elif selection == "2":
+        print("")
+        first_name = input("Insert a contact first name: ")
+        last_name = input("Insert a contact last name: ")
+        phone = input("Insert a contact phone number: ")  
+        
+        contact = Contact(first_name,last_name,phone)
+        contact_list.append(contact)
+        merge_sort(contact_list) #sort the list after adding the new contact                      
+    elif selection == "3":
+        merge_sort(contact_list) #we need to sort first before using binary search       
+        print("\n---------------------------------\n") 
+        first_name = input("Enter the contact First Name that you wanna search: ")
+        last_name = input("Enter the contact Last Name that you wanna search: ")    
+        search = binary_search(contact_list,first_name,last_name)    
+        if search is None:
+            print("The Contact is Not Founded: ")
+        else:
+            print("The Contact is Founded: ") 
+            print(search)   
+
+    elif selection == "4":
+        print("You Quit the program!") 
+        break 
+    else:
+        print("That's not a valid option")           
