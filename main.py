@@ -80,4 +80,4 @@ while True:
         print("You Quit the program!") 
         break 
     else:
-        print("That's not a valid option")           
+        print("That's not a valid option!")           
