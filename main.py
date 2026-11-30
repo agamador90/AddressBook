@@ -35,10 +35,10 @@ random.shuffle(contact_list)
 
 def show_menu():
     print("\nSelect an option:\n"
-        "1. Show contacts\n"
+        "1. Show all contacts\n"
         "2. Add a new contact\n"        
-        "3. Search for a contact\n"
-        "4. Quit\n"                    
+        "3. Search for a specific contact\n"
+        "4. Quit the program\n"                    
           )
 merge_sort(contact_list) #we sort the list first in case the user search for a contact as a first option
 while True:
