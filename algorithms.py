@@ -23,15 +23,16 @@ def merge(list,left,middle,right):
     j = middle + 1
     
     while i<= middle and j <= right:
-        #comparing contacts names first then adding the lower elements to the temporal list          
+        #comparing contacts first_names first then adding the lower elements to the temporal list          
         if list[i].first_name.lower() <= list[j].first_name.lower(): #we have to use lower() to make sure the comparisson be accurate  
             storage.append(list[i])   
             i += 1
         else:
             storage.append(list[j])
             j += 1  
-    #now we need to add the remaining portions of the list to the storage                      
-    while i <= middle: #We can also use the method extend() in python for both steps 
+    #now we need to add the remaining portions of the list to the storage    
+    #We can also use the method extend() in python for both steps but I will use while loops                      
+    while i <= middle: 
         storage.append(list[i])
         i += 1
         
@@ -39,7 +40,7 @@ def merge(list,left,middle,right):
         storage.append(list[j])
         j += 1
         
-    #finally we return the values to the original list. The Textbook use a while loop for this step but I'm gonna use slicing.   
+    #finally we return sorted values to the original list. The Textbook use a while loop for this step but I'm gonna use slicing.   
     list[left:right+1] = storage #when we do slicing we need to include the last element because is not inclusive
     
 def binary_search(list,first_name,last_name):

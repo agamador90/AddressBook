@@ -47,7 +47,7 @@ while True:
     
     if selection == "1":
         print("List of Contacts:")
-        print("\n---------------------------------\n")         
+        print("---------------------------------")         
         if len(contact_list) > 0: #verifying if the list is not empty
             for c in contact_list:
                 print(c)
@@ -62,17 +62,18 @@ while True:
         
         contact = Contact(first_name,last_name,phone)
         contact_list.append(contact)
+        print("The contact was successfully added!")
         merge_sort(contact_list) #sort the list after adding the new contact                      
     elif selection == "3":
         merge_sort(contact_list) #we need to sort first before using binary search       
-        print("\n---------------------------------\n") 
         first_name = input("Enter the contact First Name that you wanna search: ")
         last_name = input("Enter the contact Last Name that you wanna search: ")    
         search = binary_search(contact_list,first_name,last_name)    
         if search is None:
-            print("The Contact is Not Founded: ")
+            print("The Contact is Not Founded! ")
         else:
-            print("The Contact is Founded: ") 
+            print("---------------------------------")             
+            print("The Contact is Founded!: ") 
             print(search)   
 
     elif selection == "4":
